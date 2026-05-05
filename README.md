@@ -1,162 +1,132 @@
 # Alice in Wonderland
 
-[![forthebadge](http://forthebadge.com/badges/built-with-swag.svg)](https://forthebadge.com) [![forthebadge](http://forthebadge.com/badges/certified-snoop-lion.svg)](https://forthebadge.com)  [![forthebadge](http://forthebadge.com/badges/fo-sho.svg)](https://forthebadge.com)
+forthebadge forthebadge  forthebadge
 
-Alice in Wonderland est un projet de commandes permettant d’analyser des livres issus de Project Gutenberg.  
-Le projet permet notamment de calculer la diversité lexicale d’un livre, d’extraire les mots-clés principaux par chapitre, d’identifier des entités nommées (personnages et lieux), de générer un résumé extractif et de proposer des livres similaires à partir d’un corpus défini.
+Alice in Wonderland is a command-line project designed to analyze books from Project Gutenberg.  
+The project allows you to compute the lexical diversity of a book, extract key topics per chapter, identify named entities (characters and locations), generate an extractive summary, and suggest similar books from a defined corpus.
 
-## Pour commencer
+## Getting Started
 
-Ce projet a été conçu comme un outil d’analyse de textes littéraires en Python.  
-Il s’appuie sur plusieurs bibliothèques de traitement de texte et sur les ressources de Project Gutenberg.
+This project was designed as a literary text analysis tool in Python.  
+It relies on several natural language processing libraries and Project Gutenberg resources.
 
-### Pré-requis
+### Prerequisites
 
-Ce qu’il est requis pour commencer avec ce projet :
+Requirements to get started with this project:
 
-- Python 3
-- pip
-- une connexion Internet pour lire les textes Gutenberg
-- le modèle spaCy `en_core_web_lg`
-- les stopwords NLTK
-- le fichier `pg_catalog.csv` à la racine du projet pour la fonctionnalité `--download_by_author`
+- Python 3  
+- pip  
+- An Internet connection to fetch Gutenberg texts  
+- The spaCy model en_core_web_lg  
+- NLTK stopwords  
+- The pg_catalog.csv file at the root of the project for the --download_by_author feature  
 
 ### Installation
 
-Les étapes pour installer le programme :
+Steps to install the program:
 
-Clonez le dépôt puis placez-vous dans le dossier du projet :
+Clone the repository and navigate into the project folder:
 
-```bash
-git clone git@github.com:EpitechBachelorPromo2028/B-AIA-200-STG-2-1-aliceinwonderland-4.git
-cd B-AIA-200-STG-2-1-aliceinwonderland-4
-```
+bash git clone git@github.com:EpitechBachelorPromo2028/B-AIA-200-STG-2-1-aliceinwonderland-4.git cd B-AIA-200-STG-2-1-aliceinwonderland-4 
 
-Créez ensuite un environnement virtuel et activez-le
+Create and activate a virtual environment:
 
-```bash
-python -m venv .venv
-source .venv/bin/activate
-```
+bash python -m venv .venv source .venv/bin/activate 
 
-Sous Windows
+On Windows:
 
-```bash
-.venv\Scripts\activate
-```
-Installez les dépendances
+bash .venv\Scripts\activate 
 
-```bash
-pip install -r requirements.txt
-```
+Install dependencies:
 
-Installez ensuite le modèle spaCy utilisé pour la détection d’entités 
+bash pip install -r requirements.txt 
 
-```bash
-python -m spacy download en_core_web_lg
-```
+Install the spaCy model used for entity recognition:
 
-Téléchargez enfin les ressources NLTK nécessaires
+bash python -m spacy download en_core_web_lg 
 
-```bash
-python -c "import nltk; nltk.download('stopwords')"
-```
+Download the required NLTK resources:
 
-Une fois l’installation terminée, vous pouvez lancer les différentes commandes du projet depuis le terminal.
+bash python -c "import nltk; nltk.download('stopwords')" 
 
-## Démarrage
+Once installation is complete, you can run the different project commands from your terminal.
 
-Le point d’entrée principal du projet est le fichier `bookworm.py`.
+## Usage
 
-Vous pouvez retrouver les pipelines complètes [ici](/docs/)
+The main entry point of the project is the bookworm.py file.
 
-Exemples d’utilisation :
+You can find the full pipelines here
 
-### `--lexdiv`
+Examples:
 
-Cette fonction sert à calculer la diversité lexicale d’un livre :
+### --lexdiv
 
-```bash
-python bookworm.py --lexdiv 11
-```
+This command computes the lexical diversity of a book:
 
-### `--topics`
+bash python bookworm.py --lexdiv 11 
 
-Cette fonction sert à extraire les mots-clés principaux par chapitre :
+### --topics
 
-```bash
-python bookworm.py --topics 11
-```
+This command extracts the main keywords per chapter:
 
-### `--entities`
+bash python bookworm.py --topics 11 
 
-Cette fonction sert à détecter les personnages et les lieux :
+### --entities
 
-```bash
-python bookworm.py --entities 11
-```
+This command detects characters and locations:
 
-### `--summarize`
+bash python bookworm.py --entities 11 
 
-Cette fonction sert à générer un résumé du livre :
+### --summarize
 
-```bash
-python bookworm.py --summarize 11
-```
+This command generates a summary of the book:
 
-### `--similar`
+bash python bookworm.py --summarize 11 
 
-Cette fonction sert à trouver les 5 livres les plus similaires dans le corpus :
+### --similar
 
-```bash
-python bookworm.py --similar 11
-```
+This command finds the 5 most similar books in the corpus:
 
-### `--card`
+bash python bookworm.py --similar 11 
 
-Cette fonction sert à renvoyer une "carte" contenant les informations d'un livre du corpus : 
+### --card
 
-```bash
-python bookworm.py --card 11
-```
+This command returns a "card" containing information about a book from the corpus:
 
+bash python bookworm.py --card 11 
 
-### `--download_by_author "Author"`
+### --download_by_author "Author"
 
-Cette fonction sert à télécharger les livres d'un auteur depuis le catalogue fourni :
+This command downloads books by a given author from the catalog:
 
-```bash
-python bookworm.py --download_by_author "Lewis Carroll"
-```
+bash python bookworm.py --download_by_author "Lewis Carroll" 
 
-### `--download_by_author "Author"`
+### --download_by_category ""
 
-Cette fonction sert à télécharger les livres d'une catégorie depuis le catalogue fourni :
+This command downloads books from a specific category in the catalog:
 
-```bash
-python bookworm.py --download_by_category ""
-```
+bash python bookworm.py --download_by_category "" 
 
-## Fabriqué avec
+## Built With
 
-Voici les principales technologies et ressources utilisées pour développer ce projet :
+Main technologies and resources used to develop this project:
 
-* [Python](https://www.python.org/) - Langage principal du projet
-* [Requests](https://requests.readthedocs.io/) - Téléchargement des textes depuis Project Gutenberg
-* [Pandas](https://pandas.pydata.org/) - Lecture et exploitation du catalogue `pg_catalog.csv`
-* [NLTK](https://www.nltk.org/) - Nettoyage lexical et gestion des stopwords
-* [spaCy](https://spacy.io/) - Détection d’entités nommées
-* [argparse](https://docs.python.org/3/library/argparse.html) - Interface en ligne de commande
-* [Project Gutenberg](https://www.gutenberg.org/) - Source des livres analysés
+- Python – Main programming language  
+- Requests – Downloading texts from Project Gutenberg  
+- Pandas – Reading and processing pg_catalog.csv  
+- NLTK – Text cleaning and stopword management  
+- spaCy – Named entity recognition  
+- argparse – Command-line interface  
+- Project Gutenberg – Source of analyzed books  
 
-## Auteurs
+## Authors
 
-* **Théo** _alias_ [@theogrd01](https://github.com/theogrd01)
+- Théo – @theogrd01  
+- Matteo – @FrancoisMatteo  
+- Mathieu – @MatHel-hub  
 
-* **Matteo** _alias_ [@FrancoisMatteo](https://github.com/FrancoisMatteo)
-
-* **Mathieu** _alias_ [@MatHel-hub](https://github.com/MatHel-hub)
+Project completed on March 16, 2026.
 
 ## License
 
-Ce projet ne dispose pas encore d’une licence définie.
+This project does not yet have a defined license.
