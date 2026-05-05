@@ -1,6 +1,6 @@
 # Alice in Wonderland
 
-forthebadge forthebadge  forthebadge
+[![forthebadge](http://forthebadge.com/badges/built-with-swag.svg)](https://forthebadge.com) [![forthebadge](http://forthebadge.com/badges/certified-snoop-lion.svg)](https://forthebadge.com)  [![forthebadge](http://forthebadge.com/badges/fo-sho.svg)](https://forthebadge.com)
 
 Alice in Wonderland is a command-line project designed to analyze books from Project Gutenberg.  
 The project allows you to compute the lexical diversity of a book, extract key topics per chapter, identify named entities (characters and locations), generate an extractive summary, and suggest similar books from a defined corpus.
